@@ -1,7 +1,9 @@
+// กำหนดความยาวสูงสุดของ Description ตาม Requirement (ไม่เกิน 100 ตัวอักษร)
 const DEFAULT_MAX_DESCRIPTION_LENGTH = 100;
 
 /**
- * Normalizes whitespace and truncates a description so it never exceeds maxLength characters.
+ * จัดรูปแบบและตัดข้อความ Description ให้ไม่เกิน maxLength ตัวอักษร
+ * พร้อมเติม "..." ต่อท้ายหากข้อความยาวเกินกำหนด
  */
 export function truncateDescription(
   text = "",
@@ -12,19 +14,17 @@ export function truncateDescription(
   if (normalized.length <= maxLength) {
     return normalized;
   }
-
   return `${normalized.slice(0, maxLength - 3).trimEnd()}...`;
 }
 
 /**
- * Appends a tag to the current search query if it is not already included.
+ * เพิ่มคำหมวดหมู่ (tag) เข้าไปในช่องค้นหา โดยไม่เพิ่มซ้ำถ้ามีคำนั้นอยู่แล้ว
  */
 export function appendKeyword(currentQuery, tag) {
   const existingTokens = currentQuery
     .trim()
     .split(/\s+/)
     .filter(Boolean);
-
   if (existingTokens.includes(tag)) {
     return currentQuery;
   }

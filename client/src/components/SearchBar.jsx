@@ -1,6 +1,16 @@
+/**
+ * Component ช่องค้นหาสถานที่ท่องเที่ยว
+ * - ครอบด้วย <form> และใช้ event.preventDefault() เพื่อป้องกันการรีเฟรชหน้าเมื่อกด Enter
+ * - รับค่า `value` และฟังก์ชัน `onChange` จาก App.jsx (Controlled Input)
+ * - มีปุ่มกากบาท (ล้างคำค้นหา) แสดงอัตโนมัติเมื่อมีข้อความในช่องค้นหา
+ */
 function SearchBar({ value, onChange }) {
+  function handleSubmit(event) {
+    event.preventDefault();
+  }
+
   return (
-    <div className="mx-auto w-full max-w-3xl">
+    <form onSubmit={handleSubmit} className="mx-auto w-full max-w-3xl">
       <label
         htmlFor="trip-search-input"
         className="mb-2 block text-left text-base font-normal text-slate-700"
@@ -8,6 +18,7 @@ function SearchBar({ value, onChange }) {
         ค้นหาที่เที่ยว
       </label>
       <div className="relative">
+        {/* ช่องกรอกคำค้นหา จัดข้อความกึ่งกลางพร้อมเส้นขอบด้านล่าง */}
         <input
           id="trip-search-input"
           type="text"
@@ -16,6 +27,8 @@ function SearchBar({ value, onChange }) {
           placeholder="หาที่เที่ยวแล้วไปกัน ..."
           className="w-full border-b border-slate-300 bg-transparent px-8 py-2 text-center text-base text-slate-700 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none transition-colors"
         />
+
+        {/* ปุ่มล้างคำค้นหา แสดงเฉพาะตอนที่มีข้อความอยู่ */}
         {value && (
           <button
             type="button"
@@ -34,7 +47,7 @@ function SearchBar({ value, onChange }) {
           </button>
         )}
       </div>
-    </div>
+    </form>
   );
 }
 
