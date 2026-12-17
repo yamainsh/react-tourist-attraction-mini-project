@@ -1,0 +1,41 @@
+function SearchBar({ value, onChange }) {
+  return (
+    <div className="mx-auto w-full max-w-3xl">
+      <label
+        htmlFor="trip-search-input"
+        className="mb-2 block text-left text-base font-normal text-slate-700"
+      >
+        ค้นหาที่เที่ยว
+      </label>
+      <div className="relative">
+        <input
+          id="trip-search-input"
+          type="text"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="หาที่เที่ยวแล้วไปกัน ..."
+          className="w-full border-b border-slate-300 bg-transparent px-8 py-2 text-center text-base text-slate-700 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none transition-colors"
+        />
+        {value && (
+          <button
+            type="button"
+            onClick={() => onChange("")}
+            aria-label="ล้างคำค้นหา"
+            className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              className="h-4 w-4"
+            >
+              <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default SearchBar;
