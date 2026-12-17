@@ -1,5 +1,10 @@
 import { Fragment } from "react";
 
+/**
+ * Component แสดงรายการหมวดหมู่ (tags) ของสถานที่ท่องเที่ยวแต่ละแห่ง
+ * - แสดงคำว่า "หมวด" นำหน้า และเติมคำว่า "และ" ก่อนหมวดหมู่ตัวสุดท้าย
+ * - เมื่อคลิกที่หมวดหมู่ จะส่งค่า tag กลับไปเพิ่มในช่องค้นหาผ่าน `onTagClick`
+ */
 function TagList({ tags = [], onTagClick }) {
   if (!tags.length) {
     return null;

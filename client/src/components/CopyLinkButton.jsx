@@ -1,5 +1,10 @@
 import { useState } from "react";
 
+/**
+ * Component ปุ่มคัดลอกลิงก์ (มุมขวาล่างของการ์ด)
+ * - กดเพื่อคัดลอก URL ของสถานที่ท่องเที่ยวลง Clipboard
+ * - แสดง Tooltip "คัดลอกลิงก์แล้ว" และเปลี่ยนไอคอนเป็นเครื่องหมายถูกชั่วคราว 1.8 วินาที
+ */
 function CopyLinkButton({ url }) {
   const [copied, setCopied] = useState(false);
 
@@ -9,13 +14,13 @@ function CopyLinkButton({ url }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback when clipboard permission is unavailable
       setCopied(false);
     }
   }
 
   return (
     <div className="relative flex items-center">
+      {/* ข้อความแจ้งเตือนเมื่อคัดลอกสำเร็จ */}
       {copied && (
         <span className="absolute -top-9 right-0 whitespace-nowrap rounded-md bg-slate-800 px-2.5 py-1 text-xs text-white shadow">
           คัดลอกลิงก์แล้ว
